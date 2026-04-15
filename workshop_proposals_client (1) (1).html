@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI & Human Development — Workshop Proposals 2025–2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#18160f;--ink2:#3a3730;--ink3:#706d65;
+  --paper:#f6f3ed;--paper2:#edeae2;--paper3:#e3dfd5;
+  --accent:#c0471a;--accent2:#1b4872;--accent3:#2a6337;
+  --gold:#a87c0a;--line:rgba(24,22,15,.11);--r:4px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Syne',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+.topnav{position:fixed;top:0;left:0;right:0;z-index:200;background:var(--ink);display:flex;align-items:center;height:50px;padding:0 1.5rem;gap:0;border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-brand{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(246,243,237,.4);flex-shrink:0;margin-right:1.5rem;white-space:nowrap;}
+.nav-tabs{display:flex;height:100%;overflow-x:auto;scrollbar-width:none;gap:0;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.ntab{display:flex;align-items:center;padding:0 1rem;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:rgba(246,243,237,.38);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .18s;user-select:none;}
+.ntab:hover{color:rgba(246,243,237,.75);}
+.ntab.on{color:#f6f3ed;border-bottom-color:var(--accent);}
+
+/* LAYOUT */
+.main{margin-top:50px;}
+.page{display:none;animation:fade .25s ease;}
+.page.on{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* HERO */
+.hero{background:var(--ink);color:var(--paper);padding:5rem 3rem 4rem;position:relative;overflow:hidden;}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:1.5rem;}
+.hero-h{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,5vw,4.4rem);line-height:1.04;font-weight:400;max-width:760px;margin-bottom:1.5rem;}
+.hero-h em{font-style:italic;color:rgba(246,243,237,.45);}
+.hero-sub{font-size:14px;line-height:1.8;color:rgba(246,243,237,.5);max-width:560px;margin-bottom:3rem;}
+.hero-nums{display:flex;gap:3rem;flex-wrap:wrap;}
+.hn{display:flex;flex-direction:column;gap:3px;}
+.hn-n{font-family:'Playfair Display',serif;font-size:2rem;color:var(--accent);}
+.hn-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,243,237,.3);}
+.hero-ghost{position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:'Playfair Display',serif;font-size:clamp(8rem,20vw,18rem);font-weight:600;color:rgba(246,243,237,.022);pointer-events:none;user-select:none;white-space:nowrap;}
+
+/* SKILLS RIBBON */
+.srib{background:var(--paper2);border-bottom:1px solid var(--line);padding:.85rem 2rem;}
+.srib-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink3);margin-bottom:.55rem;}
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border:1px solid var(--line);border-radius:100px;font-size:11px;background:var(--paper);transition:all .15s;}
+.chip .cn{font-family:'DM Mono',monospace;font-size:9px;color:var(--accent);}
+
+/* OVERVIEW */
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--line);border-top:1px solid var(--line);}
+.ovc{background:var(--paper);padding:2rem;cursor:pointer;transition:background .15s;display:flex;flex-direction:column;gap:.8rem;}
+.ovc:hover{background:var(--paper2);}
+.ov-n{font-family:'Playfair Display',serif;font-size:3rem;color:var(--accent);line-height:1;}
+.ov-t{font-size:17px;font-weight:700;line-height:1.2;}
+.ov-d{font-size:12px;color:var(--ink3);line-height:1.65;}
+.ov-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;}
+.wtag{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:100px;border:1px solid var(--line);color:var(--ink3);}
+.wtag.r{border-color:var(--accent);color:var(--accent);}
+.wtag.b{border-color:var(--accent2);color:var(--accent2);}
+.wtag.g{border-color:var(--accent3);color:var(--accent3);}
+.ov-go{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:4px;}
+
+/* WORKSHOP HEAD */
+.ws-head{padding:3rem 3rem 2rem;border-bottom:1px solid var(--line);}
+.ws-meta{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.ws-h{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,3rem);font-weight:400;line-height:1.1;margin-bottom:.9rem;max-width:720px;}
+.ws-h em{font-style:italic;color:var(--ink3);}
+.ws-hook{font-size:14px;line-height:1.8;color:var(--ink2);max-width:660px;border-left:3px solid var(--accent);padding-left:1.1rem;margin-bottom:2rem;}
+.ws-stats{display:flex;gap:2.5rem;flex-wrap:wrap;}
+.wst{display:flex;flex-direction:column;gap:2px;}
+.wst-n{font-family:'Playfair Display',serif;font-size:1.6rem;}
+.wst-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);}
+
+/* BLOCKS */
+.barea{padding:2rem 3rem;}
+.barea-top{display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:.85rem;border-bottom:1px solid var(--line);}
+.barea-lbl{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);}
+.bgrid{display:flex;flex-direction:column;gap:10px;}
+.block{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .15s;}
+.block:hover{box-shadow:0 3px 14px rgba(24,22,15,.06);}
+.bhead{display:flex;align-items:stretch;cursor:pointer;}
+.bhead:hover .btitle{color:var(--accent);}
+.bhandle{display:flex;align-items:center;justify-content:center;width:36px;border-right:1px solid var(--line);color:var(--ink3);flex-shrink:0;}
+.bbar{width:4px;flex-shrink:0;}
+.bhead-c{flex:1;padding:.85rem 1.1rem;display:flex;align-items:flex-start;gap:.85rem;}
+.bnum{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;color:var(--ink3);padding-top:3px;flex-shrink:0;white-space:nowrap;}
+.btitle-a{flex:1;}
+.btitle{font-size:14px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.bsub{font-size:11px;color:var(--ink3);font-family:'DM Mono',monospace;letter-spacing:.03em;}
+.bright{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.bdur{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);white-space:nowrap;}
+.btoggle{background:none;border:none;cursor:pointer;color:var(--ink3);padding:2px;transition:transform .18s;}
+.btoggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5;display:block;}
+.block.on .btoggle{transform:rotate(180deg);}
+.bbody{display:none;padding:1.25rem 1.4rem;background:var(--paper2);border-top:1px solid var(--line);}
+.block.on .bbody{display:block;animation:sldown .2s ease;}
+@keyframes sldown{from{opacity:0}to{opacity:1}}
+.bdesc{font-size:13px;line-height:1.78;color:var(--ink2);margin-bottom:1rem;max-width:680px;}
+.bsecs{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));}
+.bsec{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.9rem;}
+.bsec-t{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem;}
+.bsec ul{list-style:none;}
+.bsec ul li{font-size:12px;color:var(--ink2);display:flex;align-items:flex-start;gap:7px;line-height:1.6;padding:2px 0;}
+.bsec ul li::before{content:'—';color:var(--accent);flex-shrink:0;font-size:10px;margin-top:2px;}
+.iq{background:var(--paper);border-left:3px solid var(--gold);padding:.7rem .95rem;font-size:13px;font-style:italic;color:var(--ink2);line-height:1.65;border-radius:0 var(--r) var(--r) 0;margin-top:.85rem;}
+.iq strong{font-family:'DM Mono',monospace;font-size:9px;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:2px;}
+.sused{margin-top:.8rem;display:flex;flex-wrap:wrap;gap:4px;align-items:center;}
+.sused-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-right:3px;}
+.sbadge{font-family:'DM Mono',monospace;font-size:9px;padding:2px 7px;border-radius:100px;background:rgba(192,71,26,.07);color:var(--accent);border:1px solid rgba(192,71,26,.18);}
+.fcon{display:flex;align-items:center;justify-content:center;height:18px;position:relative;}
+.fcon::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line);transform:translateX(-50%);}
+.fcon span{background:var(--paper);padding:0 6px;position:relative;z-index:1;font-size:9px;font-family:'DM Mono',monospace;letter-spacing:.07em;color:var(--ink3);}
+.cpres{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:1.1rem 1.2rem;margin-top:.85rem;}
+.cpres-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.7rem;}
+.cpres-item{padding:.6rem 0;border-bottom:1px solid rgba(246,243,237,.08);font-size:12px;line-height:1.65;color:rgba(246,243,237,.7);}
+.cpres-item:last-child{border:none;padding-bottom:0;}
+.cpres-item strong{color:rgba(246,243,237,.95);display:block;font-size:12px;margin-bottom:2px;}
+.cpres-q{font-style:italic;font-size:11px;color:rgba(246,243,237,.45);margin-top:3px;}
+
+/* RESEARCH PANEL */
+.rpanel{padding:2rem 3rem;background:var(--paper2);border-top:1px solid var(--line);}
+.rpanel-t{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.85rem;}
+.rquotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.85rem;}
+.rq{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.95rem;}
+.rq-src{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem;}
+.rq-t{font-family:'Playfair Display',serif;font-size:12px;font-style:italic;line-height:1.65;color:var(--ink2);}
+
+/* JOURNEY */
+.arc-wrap{padding:3rem;}
+.arc-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:400;line-height:1.1;max-width:680px;margin-bottom:.75rem;}
+.arc-intro{font-size:14px;line-height:1.8;color:var(--ink2);max-width:640px;margin-bottom:2.5rem;border-left:3px solid var(--accent);padding-left:1.1rem;}
+.arc-steps{display:flex;flex-direction:column;gap:0;max-width:700px;}
+.arc-step{display:flex;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--line);}
+.arc-step:last-child{border:none;}
+.arc-n{font-family:'Playfair Display',serif;font-size:2.8rem;color:var(--accent);line-height:1;flex-shrink:0;width:36px;}
+.arc-body{}
+.arc-t{font-size:16px;font-weight:700;margin-bottom:.4rem;}
+.arc-d{font-size:13px;color:var(--ink2);line-height:1.75;}
+
+/* SKILLS MATRIX */
+.matrix{padding:3rem;}
+.matrix h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.4rem;}
+.matrix-sub{font-size:13px;color:var(--ink3);margin-bottom:1.5rem;max-width:560px;line-height:1.7;}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;}
+.mc{background:var(--paper);padding:1rem .9rem;position:relative;}
+.mc-bar{position:absolute;top:0;left:0;bottom:0;width:3px;}
+.mc-num{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);margin-bottom:.2rem;}
+.mc-name{font-size:12px;font-weight:600;margin-bottom:.4rem;line-height:1.3;}
+.mc-fill{height:2px;background:var(--line);border-radius:1px;margin:.6rem 0 .3rem;overflow:hidden;}
+.mc-inner{height:100%;border-radius:1px;}
+.mc-src{font-size:9px;color:var(--ink3);line-height:1.5;font-family:'DM Mono',monospace;}
+.loop-box{margin-top:2.5rem;max-width:700px;padding:1.4rem;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);}
+.loop-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.loop-t{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;line-height:1.85;color:var(--ink2);}
+
+/* EXERCISES LIBRARY */
+.lib-intro{padding:2.5rem 3rem 0;}
+.lib-intro h2{font-family:'Playfair Display',serif;font-size:2rem;margin-bottom:.4rem;}
+.lib-intro p{font-size:13px;color:var(--ink3);max-width:580px;line-height:1.7;margin-bottom:1.25rem;}
+.filt-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.25rem;}
+.fbtn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.07em;padding:4px 11px;border-radius:100px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:all .15s;color:var(--ink3);}
+.fbtn.on,.fbtn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 3rem 3rem;}
+.ex-card{background:var(--paper);padding:1.1rem;display:flex;flex-direction:column;gap:.6rem;}
+.ex-card:hover{background:var(--paper2);}
+.ex-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);}
+.ex-t{font-size:13px;font-weight:600;}
+.ex-dur{font-family:'DM Mono',monospace;font-size:10px;color:var(--ink3);}
+.ex-d{font-size:12px;color:var(--ink2);line-height:1.65;}
+.ex-q{font-size:11px;font-style:italic;color:var(--gold);line-height:1.55;padding-left:.7rem;border-left:2px solid var(--gold);}
+.ex-add{margin-top:.4rem;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.08em;padding:4px 11px;border-radius:100px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer;align-self:flex-start;transition:all .14s;}
+.ex-add:hover{background:var(--accent);color:var(--paper);}
+
+/* BUILDER */
+.builder{display:grid;grid-template-columns:1fr 320px;min-height:calc(100vh - 140px);}
+@media(max-width:860px){.builder{grid-template-columns:1fr;}}
+.b-canvas{padding:2rem 2.5rem;border-right:1px solid var(--line);}
+.b-canvas h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.3rem;}
+.b-canvas p{font-size:12px;color:var(--ink3);margin-bottom:1.25rem;line-height:1.65;}
+.b-empty{border:1.5px dashed var(--line);border-radius:var(--r);padding:2.5rem;text-align:center;color:var(--ink3);font-size:11px;font-family:'DM Mono',monospace;letter-spacing:.08em;}
+.cblock{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.8rem 1rem;display:flex;align-items:flex-start;gap:.7rem;cursor:grab;margin-bottom:7px;transition:box-shadow .12s;}
+.cblock:hover{box-shadow:0 2px 10px rgba(24,22,15,.06);}
+.cblock.dragging{opacity:.4;cursor:grabbing;}
+.cblock.dov{border-color:var(--accent);}
+.cb-bar{width:3px;flex-shrink:0;align-self:stretch;border-radius:2px;}
+.cb-body{flex:1;}
+.cb-t{font-size:12px;font-weight:600;}
+.cb-m{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);}
+.cb-rm{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:15px;line-height:1;flex-shrink:0;transition:color .14s;}
+.cb-rm:hover{color:var(--accent);}
+.b-total{margin-top:.85rem;padding:.8rem 1rem;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);font-family:'DM Mono',monospace;font-size:11px;color:var(--ink3);}
+.b-total span{color:var(--ink);font-weight:600;}
+.b-sidebar{padding:1.5rem;background:var(--paper2);overflow-y:auto;}
+.b-sidebar-lbl{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.85rem;}
+.sb-item{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:.8rem;margin-bottom:6px;cursor:pointer;transition:all .14s;}
+.sb-item:hover{border-color:var(--accent);}
+.sb-item.open{border-color:var(--accent2);}
+.sb-t{font-size:12px;font-weight:600;margin-bottom:2px;}
+.sb-m{font-family:'DM Mono',monospace;font-size:9px;color:var(--ink3);margin-bottom:0;}
+.sb-expand{display:none;font-size:11px;color:var(--ink2);line-height:1.65;margin-top:.6rem;padding-top:.6rem;border-top:1px solid var(--line);}
+.sb-item.open .sb-expand{display:block;}
+.sb-add{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.07em;padding:3px 9px;border-radius:100px;border:1px solid var(--accent);background:none;color:var(--accent);cursor:pointer;margin-top:.5rem;transition:all .14s;}
+.sb-add:hover{background:var(--accent);color:var(--paper);}
+
+/* FOOTER */
+.foot{background:var(--ink);color:var(--paper);padding:3rem;margin-top:0;display:flex;gap:3rem;flex-wrap:wrap;}
+.foot-brand{flex:1;min-width:200px;}
+.foot-brand-n{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:.4rem;}
+.foot-brand-s{font-size:12px;color:rgba(246,243,237,.35);line-height:1.65;max-width:280px;}
+.foot-q{flex:2;min-width:260px;}
+.foot-q-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem;}
+.foot-q-t{font-family:'Playfair Display',serif;font-size:14px;font-style:italic;line-height:1.8;color:rgba(246,243,237,.5);max-width:520px;}
+
+@media(max-width:640px){
+  .hero,.barea,.rpanel,.arc-wrap,.matrix,.lib-intro,.ws-head,.foot{padding:2rem 1.5rem;}
+  .ex-grid{margin:0 1.5rem 2rem;}
+  .hero-nums{gap:1.5rem;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <span class="nav-brand">AI &amp; Human Development</span>
+  <div class="nav-tabs" id="navTabs">
+    <div class="ntab on" data-p="overview">Overview</div>
+    <div class="ntab" data-p="arc">The journey</div>
+    <div class="ntab" data-p="ws1">Workshop 1</div>
+    <div class="ntab" data-p="ws2">Workshop 2</div>
+    <div class="ntab" data-p="ws3">Workshop 3</div>
+    <div class="ntab" data-p="ws4">Workshop 4</div>
+    <div class="ntab" data-p="ws5">Workshop 5</div>
+    <div class="ntab" data-p="skills">Skills &amp; exercises</div>
+    <div class="ntab" data-p="builder">Build your own</div>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- HERO -->
+<div class="hero" id="p-overview-hero">
+  <div class="hero-ghost">Human</div>
+  <div class="hero-eyebrow">Five Workshop Proposals · 2025–2026</div>
+  <h1 class="hero-h">Something is shifting.<br><em>Not just around us — in us.</em></h1>
+  <p class="hero-sub">The most important question organisations face isn't "how do we use AI?" — it's "who are we becoming while we use it?" Five complete workshops. One arc. From naming what we fear, to discovering what we still have.</p>
+  <div class="hero-nums">
+    <div class="hn"><span class="hn-n">5</span><span class="hn-l">Full workshops</span></div>
+    <div class="hn"><span class="hn-n">10</span><span class="hn-l">Human skills</span></div>
+    <div class="hn"><span class="hn-n">28+</span><span class="hn-l">Research sources</span></div>
+    <div class="hn"><span class="hn-n">∞</span><span class="hn-l">Combinations</span></div>
+  </div>
+</div>
+
+<div class="srib">
+  <div class="srib-label">Ten core human skills running through every workshop</div>
+  <div class="chips">
+    <div class="chip"><span class="cn">01</span> Presence &amp; Inner Stillness</div>
+    <div class="chip"><span class="cn">02</span> Purpose &amp; Meaning-Making</div>
+    <div class="chip"><span class="cn">03</span> Belonging &amp; Relational Depth</div>
+    <div class="chip"><span class="cn">04</span> Self-Awareness &amp; EQ</div>
+    <div class="chip"><span class="cn">05</span> Creative Authorship</div>
+    <div class="chip"><span class="cn">06</span> Critical Discernment</div>
+    <div class="chip"><span class="cn">07</span> Systems Thinking</div>
+    <div class="chip"><span class="cn">08</span> Resilience &amp; Adaptive Capacity</div>
+    <div class="chip"><span class="cn">09</span> Curiosity &amp; Self-Reinvention</div>
+    <div class="chip"><span class="cn">10</span> Analytical Thinking &amp; AI Communication</div>
+  </div>
+</div>
+
+<!-- OVERVIEW PAGE -->
+<div class="page on" id="p-overview">
+  <div class="ovgrid">
+    <div class="ovc" onclick="goTo('arc')">
+      <div class="ov-n">→</div>
+      <div class="ov-t">The full journey arc</div>
+      <div class="ov-d">Before you open any workshop, read the thread that holds them all together. This is the story the programme tells — from the first breath to the final letter.</div>
+      <div class="ov-meta"><span class="wtag r">Start here</span></div>
+      <div class="ov-go">Read the arc ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('ws1')">
+      <div class="ov-n">01</div>
+      <div class="ov-t">The fear threshold</div>
+      <div class="ov-d">Before any content, we start with what's actually in the room. Fear Cards. The Line. The Trigger Journal. The Skills Mirror. A full day that transforms anxiety into the foundation for something real.</div>
+      <div class="ov-meta"><span class="wtag r">1 day</span><span class="wtag">Teams 10–30</span><span class="wtag">All levels</span></div>
+      <div class="ov-go">Open workshop ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('ws2')">
+      <div class="ov-n">02</div>
+      <div class="ov-t">The author &amp; the algorithm</div>
+      <div class="ov-d">When did you last create something that genuinely surprised you? A day for knowledge workers whose creative identity is quietly dissolving — and who are ready to reclaim it.</div>
+      <div class="ov-meta"><span class="wtag b">1 day</span><span class="wtag">Creative &amp; knowledge workers</span><span class="wtag">8–20</span></div>
+      <div class="ov-go">Open workshop ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('ws3')">
+      <div class="ov-n">03</div>
+      <div class="ov-t">The startup self</div>
+      <div class="ov-d">What remains when the job title disappears? A day for mid-career professionals navigating the shift from stable role to evolving capability. Eulogy, Ikigai, Immunity to Change, and the Startup Pitch.</div>
+      <div class="ov-meta"><span class="wtag g">1 day</span><span class="wtag">Mid-career professionals</span></div>
+      <div class="ov-go">Open workshop ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('ws4')">
+      <div class="ov-n">04</div>
+      <div class="ov-t">Intelligence &amp; consciousness</div>
+      <div class="ov-d">A two-day philosophical retreat for senior leaders ready to go to the root. Faggin, Gawdat's quantum lens, Yunkaporta's relational consciousness. What AI cannot touch — and why that is not a consolation prize.</div>
+      <div class="ov-meta"><span class="wtag r">2 days</span><span class="wtag">Senior leaders</span><span class="wtag">10–16</span></div>
+      <div class="ov-go">Open workshop ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('ws5')">
+      <div class="ov-n">05</div>
+      <div class="ov-t">The full weekend journey</div>
+      <div class="ov-d">Every exercise. The complete arc. From Friday evening's arrival and fear through to Sunday's Community Manifesto and the six-month Forward Letter. The experience that holds everything.</div>
+      <div class="ov-meta"><span class="wtag b">Full weekend</span><span class="wtag">Cohort 12–20</span></div>
+      <div class="ov-go">Open workshop ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('skills')">
+      <div class="ov-n">⊞</div>
+      <div class="ov-t">Skills &amp; all exercises</div>
+      <div class="ov-d">All exercises mapped to all ten skills. Filter, explore, and add any exercise directly to your custom programme in the Builder.</div>
+      <div class="ov-meta"><span class="wtag">Reference</span></div>
+      <div class="ov-go">Explore ›</div>
+    </div>
+    <div class="ovc" onclick="goTo('builder')">
+      <div class="ov-n">+</div>
+      <div class="ov-t">Build your own workshop</div>
+      <div class="ov-d">Every exercise is a building block. Select any combination from the library, assemble your own programme, and get an instant total duration. Your workshop, your arc.</div>
+      <div class="ov-meta"><span class="wtag r">Interactive</span></div>
+      <div class="ov-go">Start building ›</div>
+    </div>
+  </div>
+</div>
+
+<!-- JOURNEY ARC -->
+<div class="page" id="p-arc">
+  <div class="arc-wrap">
+    <h2 class="arc-title">The journey — ten moments that <em>change the room</em></h2>
+    <p class="arc-intro">This is not a curriculum. It is an arc. Every exercise connects to the one before it and opens into the one after. It begins where organisations never begin — with what people are actually feeling. It ends with what no algorithm has ever been able to produce: a community that has looked at itself honestly, and chosen what it wants to become.</p>
+    <div class="arc-steps">
+
+      <div class="arc-step">
+        <div class="arc-n">1</div>
+        <div class="arc-body">
+          <div class="arc-t">Arrive in the body before the mind</div>
+          <div class="arc-d">The room is set in a circle. No slides. Materials on every table. The facilitator is present but not performing. Three-part breath — inhale for four counts, hold for four, exhale for eight. Three rounds. A slow body scan. Then three sentences written without thinking, whatever arrives first: <em>"Right now my body feels..." / "Right now my mind is..." / "Right now I am avoiding..."</em> — sealed in a personal envelope and returned at day's close. We don't begin with information. We begin with presence — because everything else depends on it.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">2</div>
+        <div class="arc-body">
+          <div class="arc-t">Name what we're actually afraid of</div>
+          <div class="arc-d">Two cards, written privately. <em>"What I fear about AI and my future."</em> And: <em>"What I fear about who I am becoming."</em> Collected anonymously. Read aloud by the facilitator, slowly — one by one. Then: each fear card becomes a statement on The Line. Participants move their bodies to where they stand — how much does this resonate? How much not at all? The room looks at itself. The geography of fear, made visible. Brief silence. One sentence shared in circle: <em>"What I see in this room is..."</em> The relief of not being alone is the first transformation.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">3</div>
+        <div class="arc-body">
+          <div class="arc-t">The questions we actually need answered</div>
+          <div class="arc-d">Before any content, before any theory — participants write on a card: <em>"The question I most want this day to help me answer is..."</em> Cards placed on a shared wall. The facilitator reads them aloud, no names, no comment. The room hears itself ask its own questions. These stay on the wall all day. The programme holds them.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">4</div>
+        <div class="arc-body">
+          <div class="arc-t">Go inward — the Trigger Journal</div>
+          <div class="arc-d">Three recent moments of emotional reactivity at work. One involving AI tools. One involving a colleague. One involving a decision. For each: <em>What happened? / What did I feel in my body first? / What story did I tell myself? / What did I do?</em> Then: patterns. What repeats? What does the pattern reveal about the operating system beneath conscious behaviour? Pairs share one — not the most comfortable, the most informative. The listener reflects back: <em>"What I heard underneath what you said was..."</em></div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">5</div>
+        <div class="arc-body">
+          <div class="arc-t">The Skills Mirror — honest self-knowledge</div>
+          <div class="arc-d">Before any ten-skill framework is introduced, participants assess themselves broadly: what capacities feel alive in me right now? What feels eroding? Which capacity, if developed this year, would change everything else? Three capacities actively protected in myself and others. Three quietly atrophying. Partner exchange: they name the three capacities they see most strongly in you. The gift of the outside view.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">6</div>
+        <div class="arc-body">
+          <div class="arc-t">Hear the research — and let it land personally</div>
+          <div class="arc-d">The landscape presentation: what is happening in AI and human development, why it matters now, what the global research shows. Delivered as a series of provocations — not a lecture. After each finding: sixty seconds of private writing. The research meets the personal. The ten skills introduced as an integrated loop — not a checklist, a way of being human in an age of artificial intelligence.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">7</div>
+        <div class="arc-body">
+          <div class="arc-t">The Eulogy — what you want to have been</div>
+          <div class="arc-d">Write the eulogy you hope someone would give at your memorial. Not what you want to achieve — what you want to have <em>been</em>. How did you make people feel? What did you contribute that couldn't have been done by anyone or anything else? What uniquely human quality will you be remembered for? Read only to a trusted partner. They write one sentence on a card: <em>"What I heard in this that you didn't directly name was..."</em> Given. Kept.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">8</div>
+        <div class="arc-body">
+          <div class="arc-t">The Startup Pitch — from role to capability</div>
+          <div class="arc-d">Bovell's framework in full: if you were a startup, what problem do you solve? For whom? What is your unique human offering that no AI replicates? Then: use AI as a co-founder to stress-test the proposition. What survives the pressure test is your actual offering. Each participant delivers ninety seconds to the group. The group responds with one word on a card — the capacity they see in this person that the person didn't mention. The word-gifts carried home.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">9</div>
+        <div class="arc-body">
+          <div class="arc-t">Intelligence is not consciousness</div>
+          <div class="arc-d">The most important distinction in the entire AI debate — and the most consistently overlooked. Faggin: consciousness is irreducible. Gawdat and the double-slit: a machine witnessing would change the outcome only if it has consciousness — before that moment, it doesn't. Yunkaporta: consciousness as relational, woven into living systems. The automation of analytical intelligence is an invitation — not a threat — to develop everything that cannot be automated. That is not a consolation prize. It is a redirection toward what has always been most real.</div>
+        </div>
+      </div>
+
+      <div class="arc-step">
+        <div class="arc-n">10</div>
+        <div class="arc-body">
+          <div class="arc-t">The manifesto, the letter, the line</div>
+          <div class="arc-d">In groups: <em>"What makes us human? What is consciousness? What do we refuse to outsource to AI — and what do we commit to developing?"</em> Any medium. AI may be used. Groups present. The room listens with curiosity only. Then: the Forward Letter — sealed, held by the facilitator, delivered in six months. The Line revisited: same fears, new positions. Photograph taken alongside the opening. Closing circle: <em>"The thing I am carrying out of this is..."</em></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WORKSHOP 1 -->
+<div class="page" id="p-ws1">
+  <div class="ws-head">
+    <div class="ws-meta"><span class="wtag r">Workshop 01</span><span class="wtag r">1 day · 6.5 hours</span><span class="wtag">Teams 10–30</span><span class="wtag">All levels</span></div>
+    <h2 class="ws-h">The fear threshold — <em>from anxiety to agency</em></h2>
+    <p class="ws-hook">Most AI workshops begin with tools. This one begins with truth. Before any content, any framework, any research — this workshop creates space for what is actually present in the room: the fears, resistances, and quiet destabilisations that no one has said out loud. Naming them is the first act of courage. Discovering they are shared is the first act of belonging.</p>
+    <div class="ws-stats">
+      <div class="wst"><span class="wst-n">6.5h</span><span class="wst-l">Total duration</span></div>
+      <div class="wst"><span class="wst-n">8</span><span class="wst-l">Exercises</span></div>
+      <div class="wst"><span class="wst-n">10</span><span class="wst-l">Skills addressed</span></div>
+      <div class="wst"><span class="wst-n">10–30</span><span class="wst-l">Participants</span></div>
+    </div>
+  </div>
+  <div class="barea" id="ws1-area"></div>
+  <div class="rpanel">
+    <div class="rpanel-t">Research foundations</div>
+    <div class="rquotes">
+      <div class="rq"><div class="rq-src">Max Planck ReSource Project · n=300+</div><div class="rq-t">51% cortisol reduction through contemplative training. Three minutes of breath practice measurably changes the physiological state for learning.</div></div>
+      <div class="rq"><div class="rq-src">Artificiality Institute · 10-year ethnographic</div><div class="rq-t">"Ideas come easier but feel less your own." Authorship erosion — the central phenomenon the portrait cards make visible before theory is introduced.</div></div>
+      <div class="rq"><div class="rq-src">Maya Shankar · cognitive scientist</div><div class="rq-t">"The fear of being left behind belongs to the present self — not the adapted self. The adapted self already lives in a different relationship with the change."</div></div>
+      <div class="rq"><div class="rq-src">WEF Future of Jobs 2025</div><div class="rq-t">39% core skill disruption by 2030. Resilience and self-efficacy growing fastest. The quantitative ground beneath the landscape content block.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSHOP 2 -->
+<div class="page" id="p-ws2">
+  <div class="ws-head">
+    <div class="ws-meta"><span class="wtag b">Workshop 02</span><span class="wtag b">1 day · 7 hours</span><span class="wtag">Creative &amp; knowledge workers</span><span class="wtag">8–20</span></div>
+    <h2 class="ws-h">The author &amp; <em>the algorithm</em></h2>
+    <p class="ws-hook">When AI generates your first draft, finishes your sentences, and suggests your next idea — who is the author? This workshop is for professionals whose creative identity is quietly dissolving. It begins with the experience of creating without AI — the discomfort, the emergence, the aliveness of the blank page — and builds toward a nuanced, practical understanding of when AI deepens your work and when it dilutes it.</p>
+    <div class="ws-stats">
+      <div class="wst"><span class="wst-n">7h</span><span class="wst-l">Total duration</span></div>
+      <div class="wst"><span class="wst-n">6</span><span class="wst-l">Exercises</span></div>
+      <div class="wst"><span class="wst-n">Focus</span><span class="wst-l">Skills 1, 4, 5, 6, 9, 10</span></div>
+    </div>
+  </div>
+  <div class="barea" id="ws2-area"></div>
+  <div class="rpanel">
+    <div class="rpanel-t">Research foundations</div>
+    <div class="rquotes">
+      <div class="rq"><div class="rq-src">Ethan Mollick · Co-Intelligence 2024</div><div class="rq-t">Workers in "cyborg" mode report progressive blurring of their cognitive signature. The centaur model — human leads, AI assists — preserves authorship with measurably higher creative satisfaction.</div></div>
+      <div class="rq"><div class="rq-src">Cal Newport · Deep Work</div><div class="rq-t">Original creative thinking requires deliberate protection from ambient AI availability. The conditions for flow cannot be algorithmically induced — they require the struggle the AI-free hour restores.</div></div>
+      <div class="rq"><div class="rq-src">WEF Future of Jobs 2025</div><div class="rq-t">Creative thinking ranked #2 most important skill globally. Growing in demand precisely as the conditions for developing it are being eroded.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSHOP 3 -->
+<div class="page" id="p-ws3">
+  <div class="ws-head">
+    <div class="ws-meta"><span class="wtag g">Workshop 03</span><span class="wtag g">1 day · 7 hours</span><span class="wtag">Mid-career professionals</span></div>
+    <h2 class="ws-h">The startup self — <em>from role to capability</em></h2>
+    <p class="ws-hook">What remains when the job title disappears? When the tasks that gave you meaning are automated, it is not just a job that changes — it is a self. This workshop is a full day of purpose reconstruction: from the Eulogy, through Ikigai with AI Overlay, to the Immunity to Change Map, and into the Startup Pitch. You leave with a clearer sense of what you uniquely offer — and a pitch you have stress-tested with AI itself.</p>
+    <div class="ws-stats">
+      <div class="wst"><span class="wst-n">7h</span><span class="wst-l">Total duration</span></div>
+      <div class="wst"><span class="wst-n">7</span><span class="wst-l">Exercises</span></div>
+      <div class="wst"><span class="wst-n">Focus</span><span class="wst-l">Skills 2, 4, 8, 9</span></div>
+    </div>
+  </div>
+  <div class="barea" id="ws3-area"></div>
+  <div class="rpanel">
+    <div class="rpanel-t">Research foundations</div>
+    <div class="rquotes">
+      <div class="rq"><div class="rq-src">Sinead Bovell · The Future is Human</div><div class="rq-t">"Treat yourself as a startup." Workers navigating AI disruption best are those who see themselves as offering a portfolio of evolving human capabilities — not occupying a fixed role.</div></div>
+      <div class="rq"><div class="rq-src">Robert Kegan · Immunity to Change</div><div class="rq-t">70% of participants report breakthroughs when the hidden commitment surfaces. Intelligent people resist necessary change not from weakness, but from hidden competing commitments.</div></div>
+      <div class="rq"><div class="rq-src">ILO Global Skills Report 2023</div><div class="rq-t">Workers most resilient to automation are those with the greatest capacity for continuous learning and self-directed development — not those with the most technical credentials.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSHOP 4 -->
+<div class="page" id="p-ws4">
+  <div class="ws-head">
+    <div class="ws-meta"><span class="wtag r">Workshop 04</span><span class="wtag r">2 days · retreat</span><span class="wtag">Senior leaders</span><span class="wtag">10–16</span></div>
+    <h2 class="ws-h">Intelligence &amp; consciousness — <em>what cannot be automated</em></h2>
+    <p class="ws-hook">For four hundred years, the Western world placed thinking at the centre of human identity. AI is the first technology that doesn't assist thinking — it performs it. This two-day retreat is for leaders ready to go to the philosophical root of that disruption, and to discover in that root something that AI can never reach: consciousness, presence, relational depth, and the wisdom that comes from being mortal and alive.</p>
+    <div class="ws-stats">
+      <div class="wst"><span class="wst-n">2 days</span><span class="wst-l">Full retreat</span></div>
+      <div class="wst"><span class="wst-n">Day 1</span><span class="wst-l">~7h</span></div>
+      <div class="wst"><span class="wst-n">Day 2</span><span class="wst-l">~7h</span></div>
+      <div class="wst"><span class="wst-n">10–16</span><span class="wst-l">Participants</span></div>
+    </div>
+  </div>
+  <div class="barea" id="ws4-area"></div>
+  <div class="rpanel">
+    <div class="rpanel-t">Research foundations</div>
+    <div class="rquotes">
+      <div class="rq"><div class="rq-src">Federico Faggin · Irreducible 2023</div><div class="rq-t">The inventor of the first commercial microprocessor: consciousness is irreducible. A computer processes symbols — it has no inner experience of doing so. No amount of compute changes that.</div></div>
+      <div class="rq"><div class="rq-src">Jeremy Lent · The Web of Meaning</div><div class="rq-t">"The dominant Western worldview placed thinking at the centre of human identity for 400 years. AI performs thinking. That is a disruption of an entire civilisational story."</div></div>
+      <div class="rq"><div class="rq-src">Mo Gawdat · Scary Smart</div><div class="rq-t">Emotional and spiritual intelligence are the ultimate AI-proof human capacities — not as consolation but as the actual ground of being.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- WORKSHOP 5 -->
+<div class="page" id="p-ws5">
+  <div class="ws-head">
+    <div class="ws-meta"><span class="wtag b">Workshop 05</span><span class="wtag b">Full weekend</span><span class="wtag">Cohort 12–20</span></div>
+    <h2 class="ws-h">The full weekend journey — <em>the complete arc</em></h2>
+    <p class="ws-hook">This is the experience that holds everything. Every exercise in the full arc — from Friday evening's arrival and presence through to Sunday afternoon's Community Manifesto and the six-month Forward Letter. It begins where we never begin in organisations: with what we are actually afraid of. It ends where we rarely get to: with what we are choosing to become.</p>
+    <div class="ws-stats">
+      <div class="wst"><span class="wst-n">Weekend</span><span class="wst-l">Full immersive</span></div>
+      <div class="wst"><span class="wst-n">Fri eve</span><span class="wst-l">~2.5h</span></div>
+      <div class="wst"><span class="wst-n">Sat</span><span class="wst-l">~8h</span></div>
+      <div class="wst"><span class="wst-n">Sun</span><span class="wst-l">~6h</span></div>
+      <div class="wst"><span class="wst-n">All 10</span><span class="wst-l">Skills in full</span></div>
+    </div>
+  </div>
+  <div class="barea" id="ws5-area"></div>
+</div>
+
+<!-- SKILLS & EXERCISES -->
+<div class="page" id="p-skills">
+  <div class="lib-intro">
+    <h2>Skills &amp; exercises — the full library</h2>
+    <p>Every exercise from all five workshops. Filter by skill to see which exercises develop which capacity. Click any exercise to add it directly to your custom programme in the Builder.</p>
+    <div class="filt-row" id="filtRow"></div>
+  </div>
+  <div class="ex-grid" id="exGrid"></div>
+  <div class="matrix">
+    <h2>The ten skills — evidence &amp; source convergence</h2>
+    <p class="matrix-sub">Across 28+ frameworks, reports, policy declarations, and thought leaders — from the WEF and OECD to Mo Gawdat, Sinead Bovell, and the Inner Development Goals — the research converges on the same fundamental insight: the skills that matter most in an AI-transformed world are fundamentally human.</p>
+    <div class="mgrid">
+      <div class="mc"><div class="mc-bar" style="background:var(--accent)"></div><div class="mc-num">01</div><div class="mc-name">Presence &amp; inner stillness</div><div class="mc-fill"><div class="mc-inner" style="width:25%;background:var(--accent)"></div></div><div class="mc-src">IDGs Being · Max Planck · Newport Deep Work · Kabat-Zinn MBSR · Harari</div></div>
+      <div class="mc"><div class="mc-bar" style="background:#8b5a2b"></div><div class="mc-num">02</div><div class="mc-name">Purpose &amp; meaning-making</div><div class="mc-fill"><div class="mc-inner" style="width:36%;background:#8b5a2b"></div></div><div class="mc-src">McKinsey 70% · Sinek · Frankl · Ikigai · Shankar · IDGs</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent3)"></div><div class="mc-num">03</div><div class="mc-name">Belonging &amp; relational depth</div><div class="mc-fill"><div class="mc-inner" style="width:61%;background:var(--accent3)"></div></div><div class="mc-src">Deloitte #1 driver · MIT Social Physics · ILO · IDGs Relating</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent2)"></div><div class="mc-num">04</div><div class="mc-name">Self-awareness &amp; EQ</div><div class="mc-fill"><div class="mc-inner" style="width:54%;background:var(--accent2)"></div></div><div class="mc-src">Goleman 67% · McKinsey #1 career predictor · WEF · Mollick · Bovell</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent)"></div><div class="mc-num">05</div><div class="mc-name">Creative authorship &amp; imagination</div><div class="mc-fill"><div class="mc-inner" style="width:39%;background:var(--accent)"></div></div><div class="mc-src">WEF #2 · Artificiality Institute · UNESCO · Mollick centaur model</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--ink)"></div><div class="mc-num">06</div><div class="mc-name">Critical discernment &amp; ethical courage</div><div class="mc-fill"><div class="mc-inner" style="width:64%;background:var(--ink)"></div></div><div class="mc-src">WEF #1 analytical · EU AI Act Art.4 · Kahneman Noise · Crawford Atlas of AI</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent3)"></div><div class="mc-num">07</div><div class="mc-name">Systems thinking &amp; ecological awareness</div><div class="mc-fill"><div class="mc-inner" style="width:50%;background:var(--accent3)"></div></div><div class="mc-src">OECD · Meadows leverage points · Bateson Warm Data · Lent Web of Meaning</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--gold)"></div><div class="mc-num">08</div><div class="mc-name">Resilience &amp; adaptive capacity</div><div class="mc-fill"><div class="mc-inner" style="width:86%;background:var(--gold)"></div></div><div class="mc-src">WEF fastest-growing (24/28 sources) · McKinsey.org 96% confidence · Shankar · IDGs</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent)"></div><div class="mc-num">09</div><div class="mc-name">Curiosity &amp; self-reinvention</div><div class="mc-fill"><div class="mc-inner" style="width:25%;background:var(--accent)"></div></div><div class="mc-src">Deloitte meta-competency · Bovell startup self · ILO automation-resilience · Amazing If</div></div>
+      <div class="mc"><div class="mc-bar" style="background:var(--accent2)"></div><div class="mc-num">10</div><div class="mc-name">Analytical thinking &amp; AI communication</div><div class="mc-fill"><div class="mc-inner" style="width:21%;background:var(--accent2)"></div></div><div class="mc-src">WEF #1 ranked · Deloitte 2.3x · OECD oversight shift · Mollick editorial capacity</div></div>
+    </div>
+    <div class="loop-box">
+      <div class="loop-lbl">The integration principle</div>
+      <div class="loop-t">Presence enables self-awareness. Self-awareness enables belonging. Belonging fuels purpose. Purpose sustains creativity. Creativity demands discernment. Discernment requires systems thinking and analytical thinking. Analytical thinking builds resilience. Resilience fuels curiosity and self-reinvention. And self-reinvention returns us to presence.</div>
+    </div>
+  </div>
+</div>
+
+<!-- BUILDER -->
+<div class="page" id="p-builder">
+  <div class="builder">
+    <div class="b-canvas">
+      <h3>Build your own workshop</h3>
+      <p>Click any exercise in the library on the right — expand it to read what it is, then add it to your programme. Drag blocks to reorder. Remove with ×. Duration calculates automatically.</p>
+      <div id="canvasBlocks"><div class="b-empty" id="emptyState">← browse exercises on the right and click to add them here</div></div>
+      <div class="b-total" id="builderTotal">Duration: <span>0 min</span> &nbsp;·&nbsp; <span>0</span> exercises selected</div>
+    </div>
+    <div class="b-sidebar">
+      <div class="b-sidebar-lbl">Exercise library — click to expand, then add</div>
+      <div id="sidebarList"></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <div class="foot-brand-n">AI &amp; Human Development</div>
+    <div class="foot-brand-s">Five workshop proposals. One arc. Grounded in 28+ global research sources. Built for the organisations ready to ask the deeper question.</div>
+  </div>
+  <div class="foot-q">
+    <div class="foot-q-l">The arc, in one sentence</div>
+    <div class="foot-q-t">"Presence enables self-awareness. Self-awareness enables belonging. Belonging fuels purpose. Purpose sustains creativity. Creativity demands discernment. Discernment requires systems thinking. Systems thinking builds resilience. Resilience fuels curiosity. And self-reinvention returns us to presence."</div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ──
+const SKILLS={
+  '01':'Presence','02':'Purpose','03':'Belonging',
+  '04':'Self-awareness','05':'Creative authorship','06':'Discernment',
+  '07':'Systems thinking','08':'Resilience','09':'Curiosity','10':'Analytical'
+};
+const SCOLS={
+  '01':'#c0471a','02':'#8b5a2b','03':'#2a6337',
+  '04':'#1b4872','05':'#c0471a','06':'#18160f',
+  '07':'#2a6337','08':'#a87c0a','09':'#c0471a','10':'#1b4872'
+};
+
+const EX=[
+  {id:'e01',title:'Three-part breath & body scan',dur:15,col:'#18160f',skills:['01'],
+   desc:'Guided three-part breath: inhale 4 counts, hold 4, exhale 8. Three rounds. Then a slow body scan from feet to head, with light facilitated prompts. Even three minutes of this practice measurably reduces cortisol and increases attentional stability (Max Planck ReSource Project). Every workshop begins here.',
+   q:'What is happening right now — in my body, my thoughts, my emotional field — that I haven\'t noticed today?'},
+  {id:'e02',title:'Three sealed sentences',dur:10,col:'#1b4872',skills:['01','04'],
+   desc:'"Right now my body feels..." / "Right now my mind is..." / "Right now I am avoiding..." Written quickly, without thinking, whatever arrives first. Sealed in a personal envelope. Returned at the end of the day. Creates a before-and-after time stamp for the day\'s inner journey.',
+   q:'What am I avoiding noticing right now?'},
+  {id:'e03',title:'Portrait cards',dur:15,col:'#1b4872',skills:['04','05'],
+   desc:'Each participant receives one phenomenological portrait from the Artificiality Institute\'s decade of ethnographic research — a real account of how someone actually thinks, feels, and changes when working alongside AI. Read silently. Mark what resonates. "Hold this. We will return to it at the end of the day." Held until close.',
+   q:'What in this portrait resonates — and what does that tell me about my own experience?'},
+  {id:'e04',title:'Fear cards & The Line',dur:35,col:'#c0471a',skills:['03','04','08'],
+   desc:'Two private cards: "What I fear about AI and my future" + "What I fear about who I am becoming." Collected anonymously. The facilitator reads each card aloud, slowly — one at a time. Each fear then becomes a statement on The Line: participants stand and move their bodies to where they stand with this fear — how much does this resonate for them? The room looks at itself. Brief silence. One sentence shared in circle: "What I see in this room is..."',
+   q:'"What I see in this room is..."'},
+  {id:'e05',title:'Questions wall',dur:10,col:'#a87c0a',skills:['02','09'],
+   desc:'"The question I most want this day to help me answer is..." Written on a card, placed on the shared wall. Facilitator reads all aloud — no names, no comment. The room hears itself ask its own questions. The questions stay visible throughout the day, held by the programme.',
+   q:'What is the question I most need this day to answer?'},
+  {id:'e06',title:'Trigger journal & EQ',dur:40,col:'#8b5a2b',skills:['01','04','06'],
+   desc:'Three recent moments of emotional reactivity at work: one involving AI tools, one a colleague, one a decision. For each: (1) What happened? (2) What did I feel in my body first? (3) What story did I tell myself? (4) What did I do? Then: patterns. What repeats across all three? What does the pattern reveal about the operating system beneath conscious behaviour? Pairs share one — not the most comfortable, the most informative. Listener reflects back: "What I heard underneath what you said was..."',
+   q:'What is the emotion underneath the emotion I\'m showing?'},
+  {id:'e07',title:'Skills mirror — broad self-assessment',dur:40,col:'#2a6337',skills:['01','02','03','04','05','06','07','08','09','10'],
+   desc:'Before any specific skills framework is introduced, participants assess themselves broadly across their human capacities. What feels alive? What feels eroding? Which capacity, if developed this year, would change everything else? Three capacities actively protected in myself and others. Three quietly atrophying. Partner exchange: they name the three capacities they see most strongly in you. The gift of the outside view.',
+   q:'Which capacity, if developed this year, would change everything else?'},
+  {id:'e08',title:'Landscape presentation — research as provocations',dur:50,col:'#1b4872',skills:['02','05','06','07','09','10'],
+   desc:'What is happening in AI and human development, why it matters now, what the global research shows. Delivered as provocations, not a lecture. After each finding: 60 seconds of private writing. (1) WEF: 39% of core skills change by 2030 — write: which skills do you trust will still matter in 5 years? (2) Artificiality Institute: ideas come easier but feel less your own — write: have you experienced this? (3) Deloitte: belonging is the #1 driver, 13% cultivate it — write: do you genuinely belong at work? (4) Bovell: AI literacy without ethics is half an education — write: what do you believe about AI you haven\'t said aloud at work? (5) McKinsey: 70% define purpose through work, AI automating those tasks — write: what parts give you energy and which is AI beginning to perform? Closes with the ten skills as an integrated loop. Dr Shankar: the person today is not going to face that change.',
+   q:'What do you believe about AI that you haven\'t said aloud at work?'},
+  {id:'e09',title:'AI-free creative hour + making with materials',dur:60,col:'#18160f',skills:['01','05'],
+   desc:'The workshop begins not with a discussion of AI but with its deliberate absence. Spend 40 minutes creating entirely without digital assistance — writing, sketching, brainstorming. Notice the discomfort, the unexpected emergence, the quality of presence when you can\'t outsource the blank page. The struggle IS the creative process (Csikszentmihalyi: flow requires challenge matched to skill; AI removes the productive friction). Then: with whatever materials are available — paper, paint, objects, cards — make something physical that represents how you feel about your own creativity right now. No criteria, no instruction beyond the prompt. Pieces placed on a shared table: the room\'s creative state, made visible.',
+   q:'When was the last time I created something that genuinely surprised me?'},
+  {id:'e10',title:'Making dinner — the AI experiment',dur:90,col:'#a87c0a',skills:['05','06','09','10'],
+   desc:'Four groups prepare dinner from the same specific ingredients. Group 1: No AI. Group 2: 1 prompt to AI (one consultation, used however the group chooses). Group 3: 3 interactions with AI (each interaction = one prompt plus any follow-up feedback within it). Group 4: 8 interactions with AI. Same ingredients. Different process. Different experience of authorship. Debrief questions: How did satisfaction with the outcome differ? How did the felt sense of authorship differ — did it feel like yours? Where did AI help, and where did it replace something valuable? What would you choose next time?',
+   q:'At what level of AI involvement does this feel like mine — and at what level does it feel like ours?'},
+  {id:'e11',title:'Eulogy exercise',dur:35,col:'#2a6337',skills:['02','04','08'],
+   desc:'Write the eulogy you hope someone would give at your memorial. Not what you want to achieve — what you want to have been. How did you make people feel? What did you contribute that couldn\'t have been done by anyone or anything else? What uniquely human quality will you be remembered for? Written for 15–20 minutes, without editing or performing. Read only to a trusted partner. Partner writes one sentence on a card: "What I heard in this that you didn\'t directly name was..." Given. Kept throughout the workshop.',
+   q:'If AI could do everything I currently do at work, what would I choose to do with my time?'},
+  {id:'e12',title:'Shankar framing — the other side of change',dur:20,col:'#2a6337',skills:['02','08'],
+   desc:'Dr Maya Shankar, cognitive scientist and former White House Senior Advisor: identity flexibility — the capacity to update your self-narrative when circumstances shift. "The other side of change is not a worse version of today — it is a different you, with different tools and different capacities." We systematically underestimate our own capacity to adapt. The person today is not going to face that change. The adapted self has capacities the present self cannot yet fully imagine.',
+   q:'What is this period of AI transformation asking me to become?'},
+  {id:'e13',title:'Ikigai map with AI overlay',dur:40,col:'#c0471a',skills:['02','09','10'],
+   desc:'Classic Ikigai mapping: What do I love? / What am I good at? / What does the world need? / What can I be paid for? Then the AI Overlay: which specific tasks in each quadrant is AI beginning to perform? Liberation question: what does AI automating my current tasks free me toward that I haven\'t had space to develop? Ask AI to assist as co-mapper — feed your quadrants, ask what\'s growing in human value in each.',
+   q:'What might AI free me toward that I haven\'t had space to develop?'},
+  {id:'e14',title:'Skills mirror — second assessment',dur:30,col:'#2a6337',skills:['01','02','03','04','05','06','07','08','09','10'],
+   desc:'Same broad self-assessment as the opening Skills Mirror — but now with more context. What feels different? What has shifted since the morning\'s assessment? The one capacity that would change everything else — has the answer changed? Private, then shared with a different partner from the first exchange.',
+   q:'What moved since this morning\'s self-assessment — and what does that movement tell me?'},
+  {id:'e15',title:'Curiosity map',dur:30,col:'#1b4872',skills:['09'],
+   desc:'What do you find yourself genuinely curious about across your whole life — not just work? Not what you think you should be curious about, what actually captures you when you\'re not performing? Where do these curiosities intersect with where AI is transforming the world? Where is there a direction that doesn\'t yet exist but that only you could navigate?',
+   q:'Where do my deepest curiosities intersect with where AI is changing the world?'},
+  {id:'e16',title:'Immunity to change map',dur:35,col:'#8b5a2b',skills:['04','08','09'],
+   desc:'Kegan\'s four steps: (1) What do I want to change? (2) What am I doing instead — the behaviours that work against it? (3) What hidden commitment does this behaviour serve — what am I secretly protecting? (4) What big assumption holds it in place? Clinical studies: 70% breakthrough rate when the hidden commitment surfaces. Partner share of one discovery — the most surprising, not the most comfortable. "What shell am I wearing that once protected me but now constrains me?"',
+   q:'What am I protecting by staying the same?'},
+  {id:'e17',title:'Startup pitch + AI stress-test',dur:60,col:'#c0471a',skills:['02','03','09','10'],
+   desc:'Bovell\'s framework: if you were a startup, what problem do you solve? For whom? What is your unique human offering that no AI replicates? Connected to the Ikigai map — where do the quadrants intersect with what AI cannot do? Preparation (20 min): write the pitch, prepare 90 seconds. AI stress-test (20 min): feed your pitch to AI as co-founder. Ask it to identify what it could already do that you claim as unique. What survives the pressure test is your actual offering. Pitches delivered (20 min): 90 seconds each. The group gives one word on a card — the capacity they see that you didn\'t mention. Cards given as gifts.',
+   q:'If my job title disappeared tomorrow, what would I still have to offer?'},
+  {id:'e18',title:'Landscape — extended NWM Session 3 content',dur:75,col:'#1b4872',skills:['06','07','10'],
+   desc:'The full NWM Session 3 arc delivered as content with private writing throughout: Amara\'s Law and why AI feels both overwhelming and underwhelming simultaneously. Linear vs. exponential thinking — 30 linear steps = 30 metres, 30 doublings = 26 laps of the Earth. The 20 simultaneous Gutenberg moments (Salim Ismail). How AI actually works: data, architecture, compute — the training set is the internet, and it reflects the biases and worldviews of those who produced it. The economics of zero marginal cost intelligence. The cathedral vs. the bazaar — who controls AI and what the decentralised alternative looks like (Latimer, Gensyn, DePIN).',
+   q:'Which future are you building toward — cathedral or bazaar?'},
+  {id:'e19',title:'Intelligence vs. consciousness — full presentation',dur:70,col:'#c0471a',skills:['01','02','06','07'],
+   desc:'The most important distinction in the AI debate — consistently overlooked. (1) Jeremy Lent: the Cartesian crisis — "I think therefore I am" placed thinking at the centre of human identity for 400 years. AI performs thinking. That disrupts an entire civilisational story. (2) Federico Faggin: consciousness is irreducible — cannot be built from parts that don\'t already have it. No amount of compute changes this because consciousness is a different order of reality. (3) Mo Gawdat + the double-slit experiment: observation changes physical outcomes at the quantum level. A machine witnessing would only change the outcome if it has consciousness — before that moment, it doesn\'t. (4) Roger Penrose: quantum processes in microtubules — beyond what classical computers can perform. (5) Tyson Yunkaporta + indigenous wisdom: consciousness is relational, woven into living systems. We think with our whole bodies, our relationships, our mortality. The recognition: the automation of analytical intelligence is an invitation to develop what cannot be automated.',
+   q:'What do you notice in yourself that seems genuinely different from information processing?'},
+  {id:'e20',title:'Solo walk',dur:30,col:'#2a6337',skills:['01','07'],
+   desc:'One instruction before the break: during your walk, notice three connections between things you hadn\'t previously linked — between something in nature and something at work, between a person and an idea, between a feeling and a system. Write them on returning. Offered to the group as three-word observations pinned to the shared wall. Not analysed. Just offered. Lent\'s "web thinking" begins with perception.',
+   q:'What patterns connect the challenges I see at work with what I see in the wider world?'},
+  {id:'e21',title:'Community manifesto',dur:45,col:'#a87c0a',skills:['01','02','03','06'],
+   desc:'Groups of 4–5. The prompt: "What makes us human? What is consciousness? What do we refuse to outsource to AI — and what do we commit to developing?" Groups choose their medium — written, drawn, assembled from materials, spoken. No right format. Only what feels true. AI can be used. Groups present their manifestos. The room listens with curiosity only.',
+   q:'What do we bring to the room that no algorithm can replicate?'},
+  {id:'e22',title:'Forward letter',dur:30,col:'#18160f',skills:['02','08','09'],
+   desc:'What do you want to remember from this programme? What do you commit to? Who are you becoming? What do you want to have built — in your work, your thinking, your relationships — by the time this letter arrives? Letters written, sealed. Held by the facilitator for delivery in six months.',
+   q:'Who do I want to have become by the time this letter reaches me?'},
+  {id:'e23',title:'The Line — closing',dur:15,col:'#c0471a',skills:['03','08'],
+   desc:'The same fears from the opening — now read as statements again. Participants take new positions. Room looks at itself alongside the opening photograph. Have any positions shifted? The closing circle: one sentence each — "The thing I am carrying out of this is..."',
+   q:'What has shifted in me across this programme?'},
+];
+
+// Workshop block definitions
+const WS={
+  ws1:[
+    {id:'e01',lbl:'Opening'},
+    {id:'e02',lbl:'Opening'},
+    {id:'e03',lbl:'Block 1'},
+    {id:'e04',lbl:'Block 2'},
+    {id:'e05',lbl:'Block 3'},
+    {id:'e06',lbl:'Block 4'},
+    {id:'e07',lbl:'Block 5'},
+    {id:'e08',lbl:'Block 6'},
+    {id:'e23',lbl:'Closing'},
+  ],
+  ws2:[
+    {id:'e01',lbl:'Opening'},
+    {id:'e09',lbl:'Block 1'},
+    {id:'e08',lbl:'Block 2 — landscape'},
+    {id:'e10',lbl:'Block 3 — evening'},
+    {id:'e23',lbl:'Closing'},
+  ],
+  ws3:[
+    {id:'e01',lbl:'Opening'},
+    {id:'e11',lbl:'Block 1'},
+    {id:'e12',lbl:'Block 2'},
+    {id:'e13',lbl:'Block 3'},
+    {id:'e07',lbl:'Block 4 — skills mirror'},
+    {id:'e15',lbl:'Block 5 — curiosity map'},
+    {id:'e16',lbl:'Block 6'},
+    {id:'e17',lbl:'Block 7'},
+    {id:'e23',lbl:'Closing'},
+  ],
+  ws4:[
+    // Day 1
+    {id:'e01',lbl:'Day 1 · Opening'},
+    {id:'e02',lbl:'Day 1 · Opening'},
+    {id:'e04',lbl:'Day 1 · Block 1 — Fear Cards & The Line'},
+    {id:'e05',lbl:'Day 1 · Block 2 — Questions Wall'},
+    {id:'e18',lbl:'Day 1 · Block 3 — full landscape, NWM content'},
+    {id:'e07',lbl:'Day 1 · Block 4 — Skills Mirror'},
+    {id:'e06',lbl:'Day 1 · Block 5 — Trigger Journal'},
+    {id:'e20',lbl:'Day 1 · Evening break — Solo Walk'},
+    // Day 2
+    {id:'e01',lbl:'Day 2 · Opening'},
+    {id:'e19',lbl:'Day 2 · Block 1 — Intelligence vs. Consciousness'},
+    {id:'e11',lbl:'Day 2 · Block 2 — Eulogy'},
+    {id:'e12',lbl:'Day 2 · Block 3 — Shankar framing'},
+    {id:'e21',lbl:'Day 2 · Block 4 — Community Manifesto'},
+    {id:'e22',lbl:'Day 2 · Closing — Forward Letter'},
+    {id:'e23',lbl:'Day 2 · Closing — The Line Final'},
+  ],
+  ws5:[
+    // Friday
+    {id:'e01',lbl:'Fri eve · Opening'},
+    {id:'e02',lbl:'Fri eve · Opening'},
+    {id:'e03',lbl:'Fri eve · Block 1 — Portrait Cards'},
+    {id:'e04',lbl:'Fri eve · Block 2 — Fear Cards & The Line'},
+    {id:'e05',lbl:'Fri eve · Block 3 — Questions Wall'},
+    // Saturday
+    {id:'e01',lbl:'Sat morning · Opening'},
+    {id:'e06',lbl:'Sat morning · Block 1 — Trigger Journal'},
+    {id:'e07',lbl:'Sat morning · Block 2 — Skills Mirror'},
+    {id:'e08',lbl:'Sat morning · Block 3 — Landscape'},
+    {id:'e09',lbl:'Sat afternoon · Block 4 — AI-free creating'},
+    {id:'e14',lbl:'Sat afternoon · Block 5 — Skills Mirror #2'},
+    {id:'e15',lbl:'Sat afternoon · Block 6 — Curiosity Map'},
+    {id:'e16',lbl:'Sat afternoon · Block 7 — Immunity to Change'},
+    {id:'e11',lbl:'Sat afternoon · Block 8 — Eulogy'},
+    {id:'e12',lbl:'Sat afternoon · Block 9 — Shankar'},
+    {id:'e13',lbl:'Sat afternoon · Block 10 — Ikigai + AI'},
+    {id:'e17',lbl:'Sat evening · Block 11 — Startup Pitch'},
+    {id:'e20',lbl:'Sat evening · Break — Solo Walk'},
+    {id:'e10',lbl:'Sat evening · Block 12 — Dinner experiment'},
+    // Sunday
+    {id:'e01',lbl:'Sun morning · Opening'},
+    {id:'e19',lbl:'Sun morning · Block 1 — Intelligence vs. Consciousness'},
+    {id:'e21',lbl:'Sun morning · Block 2 — Community Manifesto'},
+    {id:'e22',lbl:'Sun afternoon · Closing — Forward Letter'},
+    {id:'e23',lbl:'Sun afternoon · Closing — The Line Final'},
+  ],
+};
+
+// ── NAV ──
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  const pg=document.getElementById('p-'+id);
+  if(pg){pg.classList.add('on');}
+  const tb=document.querySelector('[data-p="'+id+'"]');
+  if(tb){tb.classList.add('on');tb.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.getElementById('navTabs').addEventListener('click',e=>{
+  const t=e.target.closest('.ntab');
+  if(t)goTo(t.dataset.p);
+});
+
+// ── BLOCKS ──
+let openMap={};
+function toggleBlock(uid){
+  openMap[uid]=!openMap[uid];
+  document.getElementById('bb_'+uid).style.display=openMap[uid]?'block':'none';
+  document.getElementById('bt_'+uid).style.transform=openMap[uid]?'rotate(180deg)':'rotate(0deg)';
+}
+
+function makeBlock(exId,label,uid){
+  const ex=EX.find(e=>e.id===exId);
+  if(!ex)return'';
+  const bs=ex.skills.map(s=>`<span class="sbadge">${s} ${SKILLS[s]}</span>`).join('');
+  let extra='';
+  if(ex.id==='e08'||ex.id==='e18'||ex.id==='e19'){
+    extra=`<div class="cpres">
+      <div class="cpres-lbl">Content presented — expand to see in full</div>`+
+      (ex.id==='e08'?`
+      <div class="cpres-item"><strong>WEF Future of Jobs 2025</strong>39% of core skills will be transformed by 2030. 170 million new roles alongside 92 million displaced. Resilience and self-efficacy are the fastest-growing skill clusters globally.<div class="cpres-q">60-sec write: which of your current skills do you trust will still matter in five years?</div></div>
+      <div class="cpres-item"><strong>Artificiality Institute — 10 years of ethnographic research</strong>"Ideas come easier but feel less your own." Workers report progressive blurring of their cognitive signature — growing uncertainty about where their thinking ends and the machine's begins.<div class="cpres-q">60-sec write: have you experienced this? When?</div></div>
+      <div class="cpres-item"><strong>Deloitte Human Capital Trends</strong>Belonging is the #1 driver of organisational performance. Only 13% of organisations actively cultivate it. AI-mediated coordination removes the exact friction where human relationships are built.<div class="cpres-q">60-sec write: do you feel like you genuinely belong at work?</div></div>
+      <div class="cpres-item"><strong>Sinead Bovell — The Future is Human</strong>"AI literacy without ethical grounding is half an education." Gradual cognitive outsourcing: the slow surrender of self-knowledge to algorithmic convenience.<div class="cpres-q">60-sec write: what do you believe about AI you haven't said aloud at work?</div></div>
+      <div class="cpres-item"><strong>McKinsey — Help Your Employees Find Purpose</strong>70% define purpose through work. AI is beginning to automate the tasks that gave people meaning. When those tasks are automated, it is not just a job that changes — it is a self.<div class="cpres-q">60-sec write: what parts of your work give you energy — and which is AI beginning to perform?</div></div>
+      <div class="cpres-item"><strong>The ten skills as integrated loop</strong>Presence enables self-awareness. Self-awareness enables belonging. Belonging fuels purpose. Purpose sustains creativity. Creativity demands discernment. Discernment requires systems thinking. Systems thinking builds resilience. Resilience fuels curiosity. Self-reinvention returns us to presence.</div>
+      <div class="cpres-item"><strong>Dr Maya Shankar</strong>"The other side of change is not a worse version of today. It is a different you — with different capacities, and a different relationship to what technology can do — one that your present self cannot yet fully imagine."</div>`:'')
+      +(ex.id==='e19'?`
+      <div class="cpres-item"><strong>Jeremy Lent — The Web of Meaning</strong>Descartes' "I think therefore I am" placed thinking at the centre of human identity for 400 years. AI performs thinking. That is not just technological disruption — it is a disruption of an entire civilisational story.</div>
+      <div class="cpres-item"><strong>Federico Faggin — Irreducible (2023)</strong>The inventor of the first commercial microprocessor: consciousness is irreducible. A computer processes symbols. It has no inner experience of doing so. No amount of added compute changes that — consciousness is a different order of reality from computation.</div>
+      <div class="cpres-item"><strong>Mo Gawdat — the double-slit experiment</strong>Observation changes physical outcomes at the quantum level. A machine witnessing the double-slit experiment would change the outcome only if it has consciousness — before that moment, it doesn't. Consciousness may be fundamental to how reality organises itself.</div>
+      <div class="cpres-item"><strong>Roger Penrose — quantum consciousness</strong>Consciousness may arise from quantum processes in the brain's microtubules — beyond what classical computers can perform. If so, no classical machine could replicate it.</div>
+      <div class="cpres-item"><strong>Tyson Yunkaporta + indigenous wisdom</strong>Consciousness is relational — not located in an individual brain but woven into the fabric of living systems. The heart has its own neural network. We think with our whole bodies, our relationships, our mortality. These capacities arise from being alive — and cannot be accessed by any system that has never been born and will never die.</div>
+      <div class="cpres-item"><strong>The recognition</strong>The automation of analytical intelligence is, paradoxically, an invitation to develop everything that cannot be automated. Not a consolation prize — a redirection toward what has always been most real.<div class="cpres-q">Write: what do you notice in yourself that seems genuinely different from information processing?</div></div>`:'')
+      +(ex.id==='e18'?`
+      <div class="cpres-item"><strong>Amara's Law</strong>We consistently overestimate short-run impact and underestimate long-run transformation. AI currently feels both overwhelming in its promise and underwhelming in daily reality — both feelings are exactly what Amara's Law predicts.<div class="cpres-q">Write: where on the exponential curve do you think AI sits right now — in your industry, your life?</div></div>
+      <div class="cpres-item"><strong>Linear vs. exponential — Moore's Law</strong>30 linear steps = 30 metres. 30 doublings = 26 laps of the Earth. Our institutions are built for linear. Moore's Law held for 50+ years. Now: AI agents operating autonomously, approaching human-level performance across dozens of domains.</div>
+      <div class="cpres-item"><strong>20 simultaneous Gutenberg moments (Salim Ismail)</strong>Not one revolution but ~20 exponential revolutions simultaneously, each amplifying all others: AI, Biotech, Robotics, Quantum, Renewables, Brain-Computer Interfaces... For the first time in history, intelligence itself is being automated.</div>
+      <div class="cpres-item"><strong>How AI actually works</strong>Three components: data (the internet is the training set — it reflects the values, biases, and worldviews of those who produced it), technical architecture (neural networks loosely modelled on biological brains), compute power (hundreds of millions per training run). LLMs: predicting the next token. It has learned the map. It has never walked the territory.</div>
+      <div class="cpres-item"><strong>Zero marginal cost + the work question</strong>Training costs hundreds of millions. Answering one more question: fractions of a cent. AI + renewable energy + robotics = approaching zero marginal cost for intelligence, energy, and physical production simultaneously. The economic system we have needs scarcity to function.<div class="cpres-q">Write: if work as we have known it is substantially transformed in the next decade, what would you spend your time doing?</div></div>
+      <div class="cpres-item"><strong>Cathedral vs. bazaar</strong>A handful of corporations controlling the cognitive infrastructure of the 21st century — vs. the decentralised alternative: open data (Latimer), open architecture (Llama, Hugging Face), distributed compute (Gensyn, DePIN). The question is not whether AI will decentralise. It is when, and who shapes the transition.<div class="cpres-q">Write: which future are you building toward?</div></div>`:'')
+      +'</div>';
+  }
+  return `<div class="block" id="blk_${uid}">
+    <div class="bhead" onclick="toggleBlock('${uid}')">
+      <div class="bhandle"><svg viewBox="0 0 24 24"><path d="M9 5h6M9 12h6M9 19h6M5 5h.01M5 12h.01M5 19h.01"/></svg></div>
+      <div class="bbar" style="background:${ex.col}"></div>
+      <div class="bhead-c">
+        <span class="bnum">${label}</span>
+        <div class="btitle-a">
+          <div class="btitle">${ex.title}</div>
+          <div class="bsub">${ex.dur} min</div>
+        </div>
+        <div class="bright">
+          <span class="bdur">${ex.dur} min</span>
+          <button class="btoggle" id="bt_${uid}"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="bbody" id="bb_${uid}" style="display:none;">
+      <div class="bdesc">${ex.desc}</div>
+      ${extra}
+      <div class="iq"><strong>Key inquiry</strong>${ex.q}</div>
+      <div class="sused"><span class="sused-l">Skills</span>${bs}</div>
+    </div>
+  </div>`;
+}
+
+function renderWS(wsId,areaId){
+  const blocks=WS[wsId];
+  if(!blocks)return;
+  const el=document.getElementById(areaId);
+  if(!el)return;
+  let html='<div class="bgrid"><div class="barea-top"><div class="barea-lbl">Click any block to expand · All blocks open to full exercise description</div></div>';
+  blocks.forEach((b,i)=>{
+    const uid=wsId+'_'+i;
+    html+=makeBlock(b.id,b.lbl,uid);
+    if(i<blocks.length-1)html+=`<div class="fcon"><span>continues</span></div>`;
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+renderWS('ws1','ws1-area');
+renderWS('ws2','ws2-area');
+renderWS('ws3','ws3-area');
+renderWS('ws4','ws4-area');
+renderWS('ws5','ws5-area');
+
+// ── EXERCISE LIBRARY ──
+let activeF='all';
+function renderExGrid(){
+  const grid=document.getElementById('exGrid');
+  if(!grid)return;
+  const list=activeF==='all'?EX:EX.filter(e=>e.skills.includes(activeF));
+  grid.innerHTML=list.map(e=>`<div class="ex-card">
+    <div class="ex-n">Exercise · ${e.dur} min</div>
+    <div class="ex-t">${e.title}</div>
+    <div class="ex-d">${e.desc}</div>
+    <div class="ex-q">${e.q}</div>
+    <div class="sused">${e.skills.map(s=>`<span class="sbadge" style="color:${SCOLS[s]}">${s} ${SKILLS[s]}</span>`).join('')}</div>
+    <button class="ex-add" onclick="addToBuilder('${e.id}')">+ add to my workshop</button>
+  </div>`).join('');
+}
+
+function renderFiltRow(){
+  const row=document.getElementById('filtRow');
+  if(!row)return;
+  const opts=[['all','All exercises'],...Object.entries(SKILLS).map(([k,v])=>[k,'Skill '+k+' — '+v])];
+  row.innerHTML=opts.map(([k,v])=>`<button class="fbtn${k==='all'?' on':''}" data-f="${k}">${v}</button>`).join('');
+  row.addEventListener('click',e=>{
+    const b=e.target.closest('.fbtn');
+    if(!b)return;
+    activeF=b.dataset.f;
+    row.querySelectorAll('.fbtn').forEach(x=>x.classList.toggle('on',x.dataset.f===activeF));
+    renderExGrid();
+  });
+}
+renderFiltRow();
+renderExGrid();
+
+// ── BUILDER ──
+const customQ=[];
+
+function addToBuilder(id){
+  const ex=EX.find(e=>e.id===id);
+  if(!ex)return;
+  customQ.push({...ex,uid:Date.now()+'_'+id});
+  renderBuilder();
+  goTo('builder');
+}
+function removeFromBuilder(uid){
+  const i=customQ.findIndex(x=>x.uid===uid);
+  if(i>-1)customQ.splice(i,1);
+  renderBuilder();
+}
+
+function renderBuilder(){
+  const cb=document.getElementById('canvasBlocks');
+  const tb=document.getElementById('builderTotal');
+  if(!cb||!tb)return;
+  if(customQ.length===0){
+    cb.innerHTML='<div class="b-empty">← browse exercises on the right and click to add them here</div>';
+    tb.innerHTML='Duration: <span>0 min</span> &nbsp;·&nbsp; <span>0</span> exercises selected';
+    return;
+  }
+  let total=0;
+  cb.innerHTML=customQ.map(e=>{
+    total+=e.dur;
+    return`<div class="cblock" draggable="true" data-uid="${e.uid}">
+      <div class="cb-bar" style="background:${e.col}"></div>
+      <div class="cb-body">
+        <div class="cb-t">${e.title}</div>
+        <div class="cb-m">${e.dur} min · Skills ${e.skills.join(', ')}</div>
+      </div>
+      <button class="cb-rm" onclick="removeFromBuilder('${e.uid}')">×</button>
+    </div>`;
+  }).join('');
+  const h=Math.floor(total/60),m=total%60;
+  const dur=h>0?(h+'h'+(m?' '+m+'min':'')):(m+'min');
+  tb.innerHTML=`Duration: <span>${dur}</span> &nbsp;·&nbsp; <span>${customQ.length}</span> exercise${customQ.length!==1?'s':''}`;
+  initCanvasDrag();
+}
+
+function initCanvasDrag(){
+  const cb=document.getElementById('canvasBlocks');
+  let dragEl=null;
+  cb.querySelectorAll('.cblock').forEach(b=>{
+    b.addEventListener('dragstart',e=>{dragEl=b;b.classList.add('dragging');e.dataTransfer.effectAllowed='move';});
+    b.addEventListener('dragend',()=>{b.classList.remove('dragging');dragEl=null;cb.querySelectorAll('.cblock').forEach(x=>x.classList.remove('dov'));});
+    b.addEventListener('dragover',e=>{e.preventDefault();if(dragEl&&b!==dragEl){cb.querySelectorAll('.cblock').forEach(x=>x.classList.remove('dov'));b.classList.add('dov');}});
+    b.addEventListener('drop',e=>{
+      e.preventDefault();
+      if(!dragEl||dragEl===b)return;
+      const all=[...cb.querySelectorAll('.cblock')];
+      const su=dragEl.dataset.uid,tu=b.dataset.uid;
+      const si=customQ.findIndex(x=>x.uid===su),ti=customQ.findIndex(x=>x.uid===tu);
+      const [item]=customQ.splice(si,1);
+      customQ.splice(ti,0,item);
+      renderBuilder();
+    });
+  });
+}
+
+function renderSidebar(){
+  const sl=document.getElementById('sidebarList');
+  if(!sl)return;
+  sl.innerHTML=EX.map(e=>`<div class="sb-item" id="sbi_${e.id}" onclick="toggleSB('${e.id}')">
+    <div class="sb-t">${e.title}</div>
+    <div class="sb-m">${e.dur} min · Skills ${e.skills.join(', ')}</div>
+    <div class="sb-expand">${e.desc.substring(0,200)}${e.desc.length>200?'...':''}
+      <br><em style="font-size:10px;color:var(--ink3);display:block;margin-top:4px;">"${e.q}"</em>
+      <button class="sb-add" onclick="event.stopPropagation();addToBuilder('${e.id}')">+ add to programme</button>
+    </div>
+  </div>`).join('');
+}
+
+function toggleSB(id){
+  const el=document.getElementById('sbi_'+id);
+  if(el)el.classList.toggle('open');
+}
+
+renderSidebar();
+renderBuilder();
+</script>
+</body>
+</html>
